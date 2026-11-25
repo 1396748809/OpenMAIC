@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Features
+
+- Editor: a course's problems are listed in one place, an issues list in the edit dock grouped by page. It is derived from the course itself, so an entry disappears once its cause is fixed. "Fix with AI" hands one issue, or the whole list, to an empty conversation beside the course with the problem pre-filled; nothing is sent until the owner sends it. The Pro agent can list the same issues with `list_course_issues`. [#2329](https://github.com/THU-MAIC/OpenMAIC/issues/2329)
+
 ### Other Changes
 
 - Models: remove retired video models from the built-in catalogs (existing saved IDs remain user-managed): [#2424](https://github.com/THU-MAIC/OpenMAIC/pull/2424)
