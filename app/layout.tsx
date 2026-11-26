@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { AdaptiveProvider } from '@/lib/adaptive/adaptive-provider';
 import { identifyRequestDevice } from '@/lib/adaptive/request-device';
+import { BRAND_NAME, BRAND_TAGLINE } from '@/lib/branding';
 import { cookies, headers } from 'next/headers';
 import { GeistSans } from 'geist/font/sans';
 import { GeistMono } from 'geist/font/mono';
@@ -54,9 +55,12 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: 'OpenMAIC',
+  // Both come from the brand, so what a visitor reads in the tab and in a link
+  // preview is the product we ship, not the project it is built on.
+  title: BRAND_NAME,
   description:
-    'The open-source AI interactive classroom. Upload a PDF to instantly generate an immersive, multi-agent learning experience.',
+    BRAND_TAGLINE ||
+    '把一份资料变成一堂可交互的课：上传 PDF，直接生成可以点、可以问的课堂。',
 };
 
 export default async function RootLayout({

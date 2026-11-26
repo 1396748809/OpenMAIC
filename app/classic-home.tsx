@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useMemo, useRef, useDeferredValue, useCallback } from 'react';
+import { BRAND_LOGO_HORIZONTAL, BRAND_NAME } from '@/lib/branding';
 import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'motion/react';
 import {
@@ -863,8 +864,8 @@ function HomePage() {
         {/* ── Logo ── */}
         <div className="home-brand relative">
           <img
-            src="/logo-horizontal.png"
-            alt="OpenMAIC"
+            src={BRAND_LOGO_HORIZONTAL}
+            alt={BRAND_NAME}
             className={cn(
               'h-12 md:h-16 mb-2 -ml-2 md:-ml-3',
               heroEnter('fade-in zoom-in-90 duration-500 delay-100'),
@@ -1616,7 +1617,7 @@ function HomePage() {
 
       {/* Footer — flows with content, at the very end */}
       <div className="home-footer mt-auto pt-12 pb-4 text-center text-xs text-muted-foreground/40">
-        OpenMAIC Open Source Project
+        {BRAND_NAME}
       </div>
     </div>
   );

@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
+import { BRAND_NAME } from '@/lib/branding';
 import { Download, X } from 'lucide-react';
 import { useTheme } from '@/lib/hooks/use-theme';
 import { useI18n } from '@/lib/hooks/use-i18n';
@@ -117,7 +118,7 @@ export function ReportShareDialog({
           {ready ? (
             <a
               href={ready}
-              download={`OpenMAIC-${theme}.png`}
+              download={`${BRAND_NAME}-${theme}.png`}
               aria-label={t('pblV3.share.save')}
               title={t('pblV3.share.save')}
               className="absolute right-1 bottom-1 z-10 flex size-7 items-center justify-center rounded-full border border-foreground/15 bg-background/90 text-foreground shadow-sm backdrop-blur-sm transition-colors hover:bg-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"

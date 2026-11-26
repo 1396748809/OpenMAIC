@@ -4,6 +4,7 @@
  * config. No IO, no DOM; the impure collection lives in `build-standalone-html.ts`.
  */
 import type { ClassroomManifest } from '../classroom-zip-types';
+import { BRAND_NAME } from '@/lib/branding';
 import {
   STANDALONE_CONFIG_ELEMENT_ID,
   STANDALONE_MANIFEST_ELEMENT_ID,
@@ -244,7 +245,7 @@ export function assembleStandaloneHtmlParts(input: StandaloneHtmlInput): string[
     `<meta http-equiv="Content-Security-Policy" content="${csp}">`,
     '<meta name="referrer" content="no-referrer">',
     '<meta name="viewport" content="width=device-width, initial-scale=1">',
-    '<meta name="generator" content="OpenMAIC">',
+    '<meta name="generator" content="' + escapeHtmlText(BRAND_NAME) + '">',
     `<title>${escapeHtmlText(title)}</title>`,
     styles,
     `<style>${FALLBACK_STYLE}</style>`,
