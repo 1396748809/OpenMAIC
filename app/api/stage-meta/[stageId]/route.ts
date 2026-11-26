@@ -26,6 +26,7 @@ import { NextResponse } from 'next/server';
 
 import { isServerPersistenceConfigured } from '@/lib/config/feature-flags';
 import { resolveStageAccess } from '@/lib/server/stage-access';
+import { SHARE_HEADER } from '@/lib/server/share-link-shared';
 import { withRequestOwner } from '@/lib/server/identity/with-owner';
 
 // Per-viewer and mutable on every publish/unpublish/delete: this response must
@@ -60,7 +61,14 @@ export async function GET(req: NextRequest, { params }: Params) {
       // ONLY owner signal, so a `true` here must mean every write through the
       // owner-bound store will be accepted (the store re-checks the owner
       // scope inside its write transactions).
-      const isOwner = access.ownerId === ownerId;
+      //
+      // A share session never owns anything, whatever the identity resolves to:
+      // it is a visitor holding a link, so the classroom has to open read-only
+      // and without the export menu — a single-user deployment resolves every
+      // visitor to the same owner, which would otherwise hand a client the
+      // author's own chrome.
+      const sharedViewer = req.headers.get(SHARE_HEADER) === '1';
+      const isOwner = !sharedViewer && access.ownerId === ownerId;
 
       return NextResponse.json(
         {

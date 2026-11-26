@@ -176,7 +176,12 @@ export function HeaderControls({
   // Keep the original full-generation gate for the export menu. Script files
   // are text-only, but the latest review confirmed that this menu intentionally
   // stays unavailable until all media tasks have completed or failed.
-  const canExport = isScriptExportReady({ scenes, generatingOutlines, failedOutlines }, mediaTasks);
+  //
+  // ...and only the owner exports. A share link hands out one course to be
+  // watched, not copied: the PPTX, the ZIP, the offline HTML and the script
+  // each carry the content away in one press, so the whole menu is the owner's.
+  const canExport =
+    isOwner && isScriptExportReady({ scenes, generatingOutlines, failedOutlines }, mediaTasks);
   const anyExporting = isExporting || isExportingZip || isExportingHtml || isExportingScript;
   const exportLabel = canExport ? t('export.pptx') : t('share.notReady');
   // Only read while the menu is open: the scan walks every scene's actions.
