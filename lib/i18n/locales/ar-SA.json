@@ -26,7 +26,7 @@
     "examplesLabel": "جرّب موضوعًا",
     "examplePython": "تعلم Python من الصفر",
     "exampleFourier": "شرح تحويل فورييه بأمثلة مبسطة",
-    "slogan": "التعلّم التوليدي في فصل تفاعلي متعدد الوكلاء",
+    "slogan": "A classroom generated from your material — clickable, askable",
     "greetingWithName": "مرحبًا، {{name}}"
   },
   "toolbar": {

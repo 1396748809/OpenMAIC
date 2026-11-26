@@ -26,7 +26,7 @@
     "examplesLabel": "Beispielthemen",
     "examplePython": "Python von Grund auf lernen",
     "exampleFourier": "Fourier-Transformation mit anschaulichen Beispielen",
-    "slogan": "Generatives Lernen im interaktiven Lernraum mit mehreren KI-Agenten",
+    "slogan": "A classroom generated from your material — clickable, askable",
     "greetingWithName": "Hallo, {{name}}"
   },
   "toolbar": {

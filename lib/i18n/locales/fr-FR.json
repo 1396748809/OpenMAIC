@@ -26,7 +26,7 @@
     "examplesLabel": "Exemples de sujets",
     "examplePython": "Apprendre Python de zéro",
     "exampleFourier": "Comprendre la transformée de Fourier par des exemples",
-    "slogan": "L’apprentissage génératif en classe interactive multi-agents",
+    "slogan": "A classroom generated from your material — clickable, askable",
     "greetingWithName": "Bonjour, {{name}}"
   },
   "toolbar": {
